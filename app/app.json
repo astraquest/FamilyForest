@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "Family Forest",
+    "slug": "family-forest",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "familyforest",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "runtimeVersion": "0.1.0",
+    "updates": {
+      "url": "https://u.expo.dev/family-forest",
+      "fallbackToCacheTimeout": 0
+    },
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1A3040"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.familyforest.mobile",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Family Forest uses your photo library so you can attach story photos and profile images.",
+        "NSMicrophoneUsageDescription": "Family Forest uses your microphone to capture voice memories and voice samples."
+      }
+    },
+    "android": {
+      "permissions": [
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "RECORD_AUDIO",
+        "VIBRATE"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#1A3040",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "app.familyforest.mobile"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "extra": {
+      "apiUrl": "http://localhost:4000"
+    }
+  }
+}

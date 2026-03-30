@@ -1,0 +1,22 @@
+{
+  "name": "family-forest-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "app",
+    "server",
+    "packages/contracts"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,app -c cyan,magenta \"npm:dev:server\" \"npm:dev:app\"",
+    "dev:app": "npm --workspace app run start",
+    "dev:server": "npm --workspace server run dev",
+    "build": "npm --workspace server run build",
+    "test": "npm --workspace server run test && npm --workspace @family-forest/contracts run test",
+    "db:migrate": "npm --workspace server run db:migrate",
+    "db:seed": "npm --workspace server run db:seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
