@@ -37,3 +37,6 @@ jobs:
 
       - name: Record synced commit
         run: git rev-parse HEAD > /home/samora/apps/familyforest/.deploy-commit
+
+      - name: Deploy app
+        run: /home/samora/bin/deploy-familyforest.sh
