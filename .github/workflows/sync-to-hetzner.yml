@@ -1,0 +1,39 @@
+name: Sync To Hetzner
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on:
+      - self-hosted
+      - Linux
+      - X64
+    concurrency:
+      group: sync-familyforest-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ensure target directory
+        run: mkdir -p /home/samora/apps/familyforest
+
+      - name: Sync repo to Hetzner app directory
+        run: |
+          rsync -a --delete \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude 'node_modules' \
+            --exclude 'app/node_modules' \
+            --exclude 'server/node_modules' \
+            --exclude '.env' \
+            --exclude 'app/.env' \
+            --exclude 'server/.env' \
+            --exclude '.tmp-npm-packages' \
+            ./ /home/samora/apps/familyforest/
+
+      - name: Record synced commit
+        run: git rev-parse HEAD > /home/samora/apps/familyforest/.deploy-commit
