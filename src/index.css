@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Playfair Display", Georgia, Cambria, serif;
+    --font-story: "Crimson Pro", Georgia, Cambria, serif;
+    --font-ui: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background: linear-gradient(180deg, #1A3040 0%, #1E3D50 52%, #1A3040 100%);
+    color: #FDF6E3;
+    font-family: var(--font-ui);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-story {
+  font-family: var(--font-story);
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.ff-card {
+  background: #253F52;
+  border: 1.5px solid #2D4F64;
+  border-radius: 16px;
+}
+
+.ff-card-selected {
+  background: rgba(42, 157, 143, 0.19);
+  border: 1.5px solid #3DBFB0;
+  border-radius: 16px;
+}
+
+.ff-glass-sheet {
+  background: rgba(22, 42, 58, 0.96);
+  border: 1px solid rgba(61, 191, 176, 0.22);
+  border-radius: 28px 28px 0 0;
+}
+
+@media (min-width: 640px) {
+  .ff-glass-sheet {
+    border-radius: 28px;
+  }
+}
+
+.ff-btn-primary {
+  background: linear-gradient(135deg, #2A9D8F 0%, #3DBFB0 100%);
+  border-radius: 14px;
+  min-height: 48px;
+}
+
+.ff-btn-ghost {
+  background: rgba(233, 196, 106, 0.13);
+  border: 1.5px solid rgba(233, 196, 106, 0.4);
+  border-radius: 14px;
+  min-height: 48px;
+}
+
+@keyframes tree-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.025);
+  }
+}
+
+@keyframes orb-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes leaf-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(85px) rotate(42deg);
+    opacity: 0;
+  }
+}
+
+@keyframes screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tree-breathe {
+  animation: tree-breathe 4s ease-in-out infinite;
+}
+
+.animate-orb-pulse {
+  animation: orb-pulse 3s ease-in-out infinite;
+}
+
+.animate-leaf-fall {
+  animation: leaf-fall 3.6s ease-in infinite;
+}
+
+.animate-screen-enter {
+  animation: screen-enter 220ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tree-breathe,
+  .animate-orb-pulse,
+  .animate-leaf-fall {
+    animation: none;
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "expo": {
+    "name": "Family Forest",
+    "slug": "family-forest",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "scheme": "familyforest",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "backgroundColor": "#1A3040",
+    "splash": {
+      "backgroundColor": "#1A3040",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.jamboaistudio.familyforest",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Family Forest uses your microphone to record voice stories and voice samples.",
+        "NSPhotoLibraryUsageDescription": "Family Forest accesses your photo library so you can attach family photos to stories and set your profile avatar."
+      }
+    },
+    "android": {
+      "package": "com.jamboaistudio.familyforest",
+      "adaptiveIcon": {
+        "backgroundColor": "#1A3040"
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "familyforest",
+              "host": "join"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow Family Forest to record voice stories and voice samples."
+        }
+      ],
+      "expo-video",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Family Forest to attach photos to stories and update your profile photo."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
